@@ -12,7 +12,7 @@ on:
 
 jobs:
   go-test:
-    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-go-ci.yml@7ebd68e55a53f960089bb1f648a023cec8b523bf
+    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-go-ci.yml@main
     permissions:
       contents: read
     with:
@@ -43,13 +43,10 @@ jobs:
     if: github.event_name == 'push'
     uses: blinklabs-io/shared-actions/.github/workflows/reuseable-publish.yml@f21dfaf14e1e0f14d8cfe791ee5ac04ac895f8fa
     permissions:
-      actions: write
       attestations: write
-      checks: write
       contents: write
       id-token: write
       packages: write
-      statuses: write
     secrets:
       docker-password: ${{ secrets.DOCKER_PASSWORD }}
       maxmind-api-credentials: ${{ secrets.MAXMIND_API_CREDENTIALS }}
