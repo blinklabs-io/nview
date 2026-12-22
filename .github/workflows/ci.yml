@@ -40,12 +40,13 @@ jobs:
   publish:
     needs: [go-test]
     if: github.event_name == 'push'
-    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-publish.yml@f21dfaf14e1e0f14d8cfe791ee5ac04ac895f8fa
+    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-publish.yml@a9b733b6fa031ab612bcc7de128e976dddfd37cf
     permissions:
       attestations: write
       contents: write
       id-token: write
       packages: write
+      security-events: write
     secrets:
       docker-password: ${{ secrets.DOCKER_PASSWORD }}
       maxmind-api-credentials: ${{ secrets.MAXMIND_API_CREDENTIALS }}
