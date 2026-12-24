@@ -78,10 +78,15 @@ func assertKESExpiryVisible(t *testing.T, width int) {
 	if end := strings.IndexByte(expiry, '\n'); end >= 0 {
 		expiry = expiry[:end]
 	}
+	expiry = strings.TrimSpace(expiry)
 	parts := strings.Fields(expiry)
-	if len(parts) == 0 || expiry == "expired" ||
-		strings.HasPrefix(strings.TrimSpace(expiry), "period ") {
+	if len(parts) != 2 ||
+		!strings.HasPrefix(parts[1], "(") ||
+		!strings.HasSuffix(parts[1], ")") {
 		t.Fatalf("test fixture has no future KES countdown: %q", expiry)
+	}
+	if _, err := time.Parse("2006-01-02", parts[0]); err != nil {
+		t.Fatalf("KES expiry %q does not start with a date: %v", expiry, err)
 	}
 	view.Draw(screen)
 	screen.Show()
